@@ -18,6 +18,9 @@ def detect_emotion():
     """Return Watson's emotion scores and the dominant emotion."""
     text = request.args.get("textToAnalyze", "")
     result = emotion_detector(text)
+    if result["dominant_emotion"] is None:
+        return "Invalid text! Please try again!"
+
     return (
         "For the given statement, the system response is "
         f"'anger': {result['anger']}, 'disgust': {result['disgust']}, "
